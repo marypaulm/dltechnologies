@@ -13,8 +13,9 @@ export function ServicesMotion() {
       const scroll = new Lenis({ autoRaf: true, anchors: true });
       scroll.on("scroll", ScrollTrigger.update);
       gsap.from(".services-intro h1, .services-intro p", {
-        y: 32,
-        opacity: 0,
+        x: -10,
+        scale: 0.975,
+        transformOrigin: "left center",
         duration: 0.85,
         stagger: 0.13,
         ease: "power3.out",

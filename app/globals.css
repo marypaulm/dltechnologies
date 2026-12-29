@@ -256,11 +256,6 @@ h1 {
 h1 span {
   display: block;
 }
-h1 > span {
-  overflow: clip;
-  padding-bottom: 0.15em;
-  margin-bottom: -0.15em;
-}
 h1 > span:last-child,
 .copy small svg {
   color: #75b0ff;

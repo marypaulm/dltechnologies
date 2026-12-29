@@ -3,7 +3,7 @@ import { destinations } from "./navigation";
 import Link from "next/link";
 import { ArrowUpRight, CodeXml } from "lucide-react";
 import { Navigation } from "./interactive";
-export const email = "contact@delesoft.com";
+export const email = "mueniict@gmail.com";
 
 function Brand() {
   return (

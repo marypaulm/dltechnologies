@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { email } from "../site-shell";
 import { Interior, Band, processSteps, Tiles } from "../interior";
 export const metadata = { title: "About | Delesoft Technologies" };
 export default function About() {
@@ -5,34 +7,63 @@ export default function About() {
     <Interior
       path="/about"
       title="One Netherlands-based team uniting engineering, design, data, and training."
-      lead="Focused, hands-on courses in Excel, SQL, Power BI, and Data Analytics. No
-payments or student logins required. Enquire directly to arrange cohorts or in-
-company workshops."
+      lead="We build software around the way businesses work, connect their data and train the people who use it."
     >
+      <Band>
+        <article className="tile person">
+          <div className="founder-photo">
+            <Image
+              className="portrait"
+              src="/editorial/founder.jpeg"
+              width={558}
+              height={650}
+              sizes="(max-width: 760px) 86vw, 380px"
+              alt="Mary Paul Mueni, founder of Delesoft Technologies"
+            />
+          </div>
+          <div>
+            <span className="eyeline">Founder, Delesoft Technologies</span>
+            <h2>Mary Paul Mueni</h2>
+            <p>
+              Her background in business management and software engineering
+              informs how Delesoft approaches client work. As a Big Data
+              professional, she also brings a focus on turning business data
+              into information teams can use in everyday decisions.
+            </p>
+            <h3>Credentials</h3>
+            <ul>
+              <li>Bachelor’s degree in Business Management</li>
+              <li>Bachelor’s degree in ICT &amp; Software Engineering</li>
+              <li>Big Data professional</li>
+            </ul>
+            <a className="text-link" href={"mailto:" + email}>
+              {email} ↗
+            </a>
+          </div>
+        </article>
+      </Band>
       <Band>
         <div className="tile-grid cols-2">
           <article className="tile">
             <span className="eyeline">01 / Our story</span>
             <h2>Start with the work.</h2>
             <p>
-            Delesoft is a technology and software development company that specializes in building innovative, scalable, and user-centered digital solutions. The company combines technical expertise with business management to develop software that addresses real-world challenges and helps businesses improve their productivity and growth.
-Its areas of expertise include:
-Custom software and cloud-native application development
+              Delesoft builds custom software and cloud applications. We start
+              by learning how a team works, then design tools that help people
+              complete everyday tasks and make sense of their data.
             </p>
           </article>
           <article className="tile">
             <span className="eyeline">02 / Our mission</span>
             <h2>Leave teams in control.</h2>
-            <p>
-             Delesoft aims to empower businesses through innovative, reliable, scalable and efficient software solutions that:
-<ul>
-  <li>Improve productivity and operational efficiency.</li>
-  <li>Solve real-world business challenges.</li>
-  <li>Drive innovation and sustainable growth.</li>
-  <li>Align technology with business objectives.</li>
-  <li>Deliver long-term value to clients.</li>
-</ul>
-            </p>
+            <p>We design software to help businesses meet these goals.</p>
+            <ul>
+              <li>Improve productivity and operational efficiency.</li>
+              <li>Solve real-world business challenges.</li>
+              <li>Drive innovation and sustainable growth.</li>
+              <li>Align technology with business objectives.</li>
+              <li>Deliver long-term value to clients.</li>
+            </ul>
           </article>
         </div>
       </Band>
@@ -60,26 +91,6 @@ Custom software and cloud-native application development
             ],
           ]}
         />
-      </Band>
-      <Band
-        title="People behind the systems."
-        sub="Meet the people responsible for technical direction and client delivery."
-        shade
-      >
-        <div className="tile-grid cols-2">
-          {[
-            ["Mary Joseph", "Founder & CTO"],
-            ["Paul John", "Co-founder & CEO"],
-          ].map(([name, role]) => (
-            <article className="tile person" key={name}>
-              <div className="portrait" aria-hidden="true" />
-              <div>
-                <h3>{name}</h3>
-                <p>{role}</p>
-              </div>
-            </article>
-          ))}
-        </div>
       </Band>
     </Interior>
   );

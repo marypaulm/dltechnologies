@@ -78,10 +78,11 @@ export function MotionLayer() {
           entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
             if (!isIntersecting || target.matches(":focus-within")) return;
             animations.get(target)?.cancel();
-            const y = boundingClientRect.top < 0 ? -22 : 26;
+            const hero = target.matches(".banner .reveal");
+            const y = hero ? 10 : boundingClientRect.top < 0 ? -22 : 26;
             const anim = target.animate(
               [
-                { opacity: 0.2, transform: "translateY(" + y + "px)" },
+                { opacity: hero ? 1 : 0.2, transform: "translateY(" + y + "px)" },
                 { opacity: 1, transform: "translateY(0)" },
               ],
               { duration: 640, easing: "cubic-bezier(.18,.75,.22,1)" },

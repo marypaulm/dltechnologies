@@ -122,9 +122,11 @@ export function Motion() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({ anchors: true, autoRaf: true });
       lenis.on("scroll", ScrollTrigger.update);
-      gsap.from("h1 span span", {
+      gsap.from(".hero h1 > span", {
         scrollTrigger: replayOnEntry("h1"),
-        yPercent: 105,
+        x: -10,
+        scale: 0.975,
+        transformOrigin: "left center",
         stagger: 0.09,
         duration: 0.85,
         ease: "power3.out",
