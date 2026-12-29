@@ -24,7 +24,7 @@ const capabilities = [
     id: "software",
     title: "Software Engineering",
     icon: CodeXml,
-    lead: "The systems your business actually runs on — built to be maintained, not just delivered.",
+    lead: "The systems your business actually runs on-built to be maintained, not just delivered.",
     description:
       "We build customer portals, internal tools, APIs and mobile apps. Every engagement starts with how your processes work today, so the software fits the business instead of the other way round.",
     items: [
@@ -164,12 +164,17 @@ export default function Services() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <a
-                  className="btn"
-                  href={"/?service=" + encodeURIComponent(enquiry) + "#contact"}
-                >
-                  Enquire about {label} <ArrowUpRight />
-                </a>
+                <div className="actions">
+                  <a
+                    className="btn"
+                    href={"/contact?topic=" + encodeURIComponent(enquiry)}
+                  >
+                    Enquire about {label} <ArrowUpRight />
+                  </a>
+                  <a href={"/services/" + id} className="details-link">
+                    Explore service →
+                  </a>
+                </div>
               </div>
               <div className="capability-image">
                 <Image
@@ -194,7 +199,7 @@ export default function Services() {
           realistic timeline and the people behind it.
         </p>
         <div className="actions">
-          <Link className="btn primary" href="/#contact">
+          <Link className="btn primary" href="/contact">
             Start a project <ArrowUpRight />
           </Link>
           <Link className="btn" href="/work">

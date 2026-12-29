@@ -3,14 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Copy, Pencil } from "lucide-react";
 
-export function Enquiry({ email }: { email: string }) {
+export function Enquiry({
+  email,
+  topics,
+}: {
+  email: string;
+  topics?: string[];
+}) {
   const [brief, review] = useState("");
   const [feedback, announce] = useState("");
   const preview = useRef<HTMLTextAreaElement>(null);
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    const service = new URLSearchParams(window.location.search).get("service");
+    const query = new URLSearchParams(window.location.search);
+    const topic = query.get("topic");
+    const select = form.current?.querySelector<HTMLSelectElement>(
+      'select[name="topic"]',
+    );
+    if (select && topic && topics?.includes(topic)) select.value = topic;
+    const service = query.get("service");
     if (!service) return;
     const choice = form.current?.querySelectorAll<HTMLInputElement>(
       'input[name="services"]',
@@ -18,7 +30,7 @@ export function Enquiry({ email }: { email: string }) {
     choice?.forEach((input) => {
       if (input.value === service) input.checked = true;
     });
-  }, []);
+  }, [topics]);
 
   function prepare(data: FormData) {
     const services = data.getAll("services").join(", ");
@@ -28,9 +40,16 @@ export function Enquiry({ email }: { email: string }) {
         "",
         String(data.get("description")).trim(),
         "",
-        "Services: " + (services || "Help me decide"),
-        "Budget: " + data.get("budget"),
-        "Timeline: " + data.get("timeline"),
+        ...(topics
+          ? [
+              "Enquiry: " + data.get("topic"),
+              "Organisation: " + (data.get("organisation") || "—"),
+            ]
+          : [
+              "Services: " + (services || "Help me decide"),
+              "Budget: " + data.get("budget"),
+              "Timeline: " + data.get("timeline"),
+            ]),
         "",
         data.get("name"),
         data.get("email"),
@@ -59,50 +78,78 @@ export function Enquiry({ email }: { email: string }) {
           prepare(new FormData(event.currentTarget));
         }}
       >
-        <fieldset>
-          <legend>What do you need?</legend>
-          <div className="choices">
-            {[
-              "Software engineering",
-              "Product design",
-              "Data & analytics",
-              "Training",
-            ].map((name) => (
-              <label key={name}>
-                <input type="checkbox" name="services" value={name} />
-                <span>{name}</span>
+        {topics ? (
+          <>
+            <label>
+              Enquiry type
+              <select name="topic">
+                {topics.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            <IdentityFields />
+            <label>
+              Organisation (optional)
+              <input
+                name="organisation"
+                autoComplete="organization"
+                maxLength={100}
+                placeholder="Company or team"
+              />
+            </label>
+          </>
+        ) : (
+          <>
+            <fieldset>
+              <legend>What do you need?</legend>
+              <div className="choices">
+                {[
+                  "Software engineering",
+                  "Product design",
+                  "Data & analytics",
+                  "Training",
+                ].map((name) => (
+                  <label key={name}>
+                    <input type="checkbox" name="services" value={name} />
+                    <span>{name}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="fields">
+              <label>
+                Budget
+                <select name="budget">
+                  {[
+                    "Open to advice",
+                    "Under €5,000",
+                    "€5,000 – €15,000",
+                    "€15,000 – €30,000",
+                    "€30,000+",
+                  ].map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </select>
               </label>
-            ))}
-          </div>
-        </fieldset>
-        <div className="fields">
-          <label>
-            Budget
-            <select name="budget">
-              {[
-                "Open to advice",
-                "Under €5,000",
-                "€5,000 – €15,000",
-                "€15,000 – €30,000",
-                "€30,000+",
-              ].map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Start date
-            <select name="timeline">
-              {["Flexible", "This month", "In 1–3 months", "In 3+ months"].map(
-                (value) => (
-                  <option key={value}>{value}</option>
-                ),
-              )}
-            </select>
-          </label>
-        </div>
+              <label>
+                Start date
+                <select name="timeline">
+                  {[
+                    "Flexible",
+                    "This month",
+                    "In 1–3 months",
+                    "In 3+ months",
+                  ].map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </>
+        )}
         <label>
-          Project brief
+          {topics ? "Message" : "Project brief"}
           <textarea
             onChange={(event) =>
               event.currentTarget.setCustomValidity(
@@ -119,28 +166,21 @@ export function Enquiry({ email }: { email: string }) {
             data-lenis-prevent
           />
         </label>
-        <div className="fields">
-          <label>
-            Your name
-            <input
-              name="name"
-              autoComplete="name"
-              required
-              maxLength={80}
-              pattern=".*\S.*"
-            />
-          </label>
-          <label>
-            Email address
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              maxLength={160}
-            />
-          </label>
-        </div>
+        {!topics && <IdentityFields />}
+        {topics && (
+          <p>
+            Handled under our
+            <a
+              className="text-link"
+              href="/privacy"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Privacy Notice
+            </a>
+            .
+          </p>
+        )}
         <button className="btn primary" type="submit">
           Review brief <ArrowRight />
         </button>
@@ -190,6 +230,33 @@ export function Enquiry({ email }: { email: string }) {
           <p role="status">{feedback}</p>
         </div>
       )}
+    </div>
+  );
+}
+
+function IdentityFields() {
+  return (
+    <div className="fields">
+      <label>
+        Your name
+        <input
+          name="name"
+          autoComplete="name"
+          required
+          maxLength={80}
+          pattern=".*\S.*"
+        />
+      </label>
+      <label>
+        Email address
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          maxLength={160}
+        />
+      </label>
     </div>
   );
 }

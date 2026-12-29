@@ -232,6 +232,7 @@ nav .micro {
   padding: 7px;
 }
 .tools .btn {
+  border-radius: 9px;
   min-height: 40px;
   font-size: 13px;
   padding-inline: 18px;
@@ -254,11 +255,6 @@ h1 {
 }
 h1 span {
   display: block;
-}
-h1 > span {
-  overflow: clip;
-  padding-bottom: 0.15em;
-  margin-bottom: -0.15em;
 }
 h1 > span:last-child,
 .copy small svg {
@@ -1894,7 +1890,7 @@ header .theme-toggle:is(:hover, :focus-visible) {
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
-.direct :is(select, textarea, .fields input) {
+.direct :is(select, textarea, .fields input, input[name="organisation"]) {
   display: block;
   width: 100%;
   min-width: 0;
@@ -2035,3 +2031,18 @@ header .theme-toggle:is(:hover, :focus-visible) {
     font-size: 32px;
   }
 }
+
+.footer-links {display:flex;gap:20px}
+.back-top:not([hidden]) {
+ position:fixed;right:clamp(16px,3vw,48px);bottom:calc(22px + env(safe-area-inset-bottom));z-index:18;
+ display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:white;
+ background:#0a50ff;box-shadow:0 7px 25px #0a50ff44,0 0 0 1px #ffffff66;
+}
+.back-top:not([hidden]):hover {background:#003ec9;color:white}
+@media(prefers-reduced-motion:no-preference){
+ .back-top:not([hidden]){animation:service-in .32s ease-out}
+ .back-top svg{transition:translate .25s}
+ .back-top:hover svg{translate:0 -3px}
+}
+.bottom {padding-right:58px;flex-wrap:wrap}
+.details-link{font:600 14px var(--font-space-grotesk);padding:10px}

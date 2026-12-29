@@ -13,8 +13,9 @@ export function ServicesMotion() {
       const scroll = new Lenis({ autoRaf: true, anchors: true });
       scroll.on("scroll", ScrollTrigger.update);
       gsap.from(".services-intro h1, .services-intro p", {
-        y: 32,
-        opacity: 0,
+        x: -10,
+        scale: 0.975,
+        transformOrigin: "left center",
         duration: 0.85,
         stagger: 0.13,
         ease: "power3.out",
@@ -47,7 +48,11 @@ export function ServicesMotion() {
           x: () => side * (window.innerWidth > 850 ? -56 : -18),
           duration: 0.85,
           ease: "power3.out",
-          scrollTrigger: { trigger: copy, start: "top 94%", once: true },
+          scrollTrigger: {
+            trigger: copy,
+            start: "top 94%",
+            toggleActions: "restart none restart none",
+          },
         });
         gsap.from(section.querySelectorAll("li"), {
           y: 10,
@@ -57,14 +62,18 @@ export function ServicesMotion() {
           scrollTrigger: {
             trigger: section.querySelector("ul"),
             start: "top 97%",
-            once: true,
+            toggleActions: "restart none restart none",
           },
         });
         gsap.from(frame, {
           clipPath: "inset(0 " + (side === 1 ? "100% 0 0" : "0 0 100%") + ")",
           duration: 1.05,
           ease: "power3.inOut",
-          scrollTrigger: { trigger: frame, start: "top 95%", once: true },
+          scrollTrigger: {
+            trigger: frame,
+            start: "top 95%",
+            toggleActions: "restart none restart none",
+          },
         });
         gsap.fromTo(
           art,
@@ -90,7 +99,7 @@ export function ServicesMotion() {
         scrollTrigger: {
           trigger: ".services-end",
           start: "top 90%",
-          once: true,
+          toggleActions: "restart none restart none",
         },
       });
       return () => scroll.destroy();

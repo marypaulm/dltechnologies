@@ -122,9 +122,11 @@ export function Motion() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({ anchors: true, autoRaf: true });
       lenis.on("scroll", ScrollTrigger.update);
-      gsap.from("h1 span span", {
+      gsap.from(".hero h1 > span", {
         scrollTrigger: replayOnEntry("h1"),
-        yPercent: 105,
+        x: -10,
+        scale: 0.975,
+        transformOrigin: "left center",
         stagger: 0.09,
         duration: 0.85,
         ease: "power3.out",
@@ -502,7 +504,7 @@ export function Navigation({ current }: { current: string }) {
         </button>
         <a
           className="btn primary"
-          href={current === "/" ? "#contact" : "/#contact"}
+          href="/contact"
           onClick={() => setOpen(false)}
         >
           Start a project <ArrowUpRight />
@@ -526,11 +528,11 @@ const systems = [
     CodeXml,
     "The lead system. Product-grade web platforms, internal tools and APIs built to survive real traffic, real teams and real deadlines.",
     [
-      "Web platforms and internal tools in TypeScript, React and Node",
-      "APIs, integrations and data pipelines that stay maintainable",
-      "Architecture reviews, performance work and clean handover",
+      "Custom web and mobile platforms, internal tools and APIs",
+      "Distributed integrations, legacy upgrades and technical audits",
+      "Automated CI/CD, release engineering and handover",
     ],
-    "TypeScript React Node Postgres Cloud",
+    "TypeScript React Node.js PostgreSQL Cloud",
   ],
   [
     "UX/UI & Product Design",
@@ -666,8 +668,31 @@ export function Systems() {
             </span>
           ))}
         </div>
-        <a href={active === 3 ? "/academy" : "#contact"} className="micro">
-          {active === 3 ? "Explore Academy" : "Discuss a project"} ↗
+        <a
+          href={
+            active === 3
+              ? "/academy"
+              : "/services/" + ["software", "design", "data"][active]
+          }
+          className="micro"
+        >
+          {active === 3 ? "Explore Academy" : "Explore service"} ↗
+        </a>
+        <a
+          className="micro ml-4"
+          href={
+            "/contact?topic=" +
+            encodeURIComponent(
+              [
+                "Software engineering",
+                "Product design",
+                "Data & analytics",
+                "Training",
+              ][active],
+            )
+          }
+        >
+          Enquire ↗
         </a>
       </article>
     </div>
