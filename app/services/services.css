@@ -262,26 +262,18 @@
   }
 }
 
-/* Keep the dark frame of the Services design in either reading theme. */
-.services-page .site-bar:not(.floating),
-.services-page footer.night {
-  background: #0b1630;
-  color: #fff;
-  --color-muted: #b6c6df;
-  --color-border: #ffffff26;
+html:not(.dark) .services-page :is(.services-intro, .services-end) {
+  color: var(--color-foreground);
+  background:
+    radial-gradient(ellipse at 34% -80%, #c4d8ff, transparent 72%),
+    linear-gradient(#edf3ff, white 90%);
 }
-.services-page footer.night {
-  background: #081026;
+html:not(.dark) .services-page :is(.services-intro, .services-end) p {
+  color: var(--color-muted);
 }
-.services-page .site-bar:not(.floating) header {
-  --nav-accent: #75b0ff;
+html:not(.dark) .services-page .services-end .btn:not(.primary) {
+  border-color: var(--color-border);
 }
-html:not(.dark) .services-page .site-bar:not(.floating) nav.open {
-  background: #101b34;
-}
-html:not(.dark)
-  .services-page
-  :is(.site-bar:not(.floating), footer)
-  a:not(.btn):hover {
-  color: #75b0ff;
+html:not(.dark) .services-page footer.night {
+  background: white;
 }

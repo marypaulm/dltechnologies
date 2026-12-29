@@ -502,7 +502,7 @@ export function Navigation({ current }: { current: string }) {
         </button>
         <a
           className="btn primary"
-          href={current === "/" ? "#contact" : "/#contact"}
+          href="/contact"
           onClick={() => setOpen(false)}
         >
           Start a project <ArrowUpRight />
@@ -526,11 +526,11 @@ const systems = [
     CodeXml,
     "The lead system. Product-grade web platforms, internal tools and APIs built to survive real traffic, real teams and real deadlines.",
     [
-      "Web platforms and internal tools in TypeScript, React and Node",
-      "APIs, integrations and data pipelines that stay maintainable",
-      "Architecture reviews, performance work and clean handover",
+      "Custom web and mobile platforms, internal tools and APIs",
+      "Distributed integrations, legacy upgrades and technical audits",
+      "Automated CI/CD, release engineering and handover",
     ],
-    "TypeScript React Node Postgres Cloud",
+    "TypeScript React Node.js PostgreSQL Cloud",
   ],
   [
     "UX/UI & Product Design",
@@ -666,8 +666,31 @@ export function Systems() {
             </span>
           ))}
         </div>
-        <a href={active === 3 ? "/academy" : "#contact"} className="micro">
-          {active === 3 ? "Explore Academy" : "Discuss a project"} ↗
+        <a
+          href={
+            active === 3
+              ? "/academy"
+              : "/services/" + ["software", "design", "data"][active]
+          }
+          className="micro"
+        >
+          {active === 3 ? "Explore Academy" : "Explore service"} ↗
+        </a>
+        <a
+          className="micro ml-4"
+          href={
+            "/contact?topic=" +
+            encodeURIComponent(
+              [
+                "Software engineering",
+                "Product design",
+                "Data & analytics",
+                "Training",
+              ][active],
+            )
+          }
+        >
+          Enquire ↗
         </a>
       </article>
     </div>

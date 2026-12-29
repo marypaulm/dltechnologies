@@ -1,3 +1,6 @@
+import { courses, ventures } from "./catalog";
+import { ProductCarousel } from "./product-carousel";
+import Link from "next/link";
 import { Enquiry } from "./enquiry";
 import Image from "next/image";
 import {
@@ -19,42 +22,158 @@ import { Motion, Systems } from "./interactive";
 
 const projects = [
   [
-    "lante",
-    "Lante",
-    "Property management",
-    "From the first listing to a signed lease, Lante brings landlords and tenants into one shared workspace.",
-    "https://lante-homepage.vercel.app/",
+    "locked",
+    "Beautifully Locked",
+    "Studio booking",
+    "Visitors can explore loc styles, compare treatments and reserve a studio appointment in French, Dutch or English.",
+    "https://www.beautifullylocked.com/en",
   ],
   [
     "nilipe",
     "Nilipe",
     "Payments",
     "A seller creates a payment link or QR code. Their customer can pay without installing an app.",
-    "https://nilipe-web.vercel.app/",
+    "https://www.nilipepay.com/",
   ],
   [
-    "locked",
-    "Beautifully Locked",
-    "Studio booking",
-    "Visitors can explore loc styles, compare treatments and reserve a studio appointment in French, Dutch or English.",
-    "https://beautifully-locked.vercel.app/fr",
+    "lante",
+    "Lante",
+    "Property management",
+    "From the first listing to a signed lease, Lante brings landlords and tenants into one shared workspace.",
+    "https://lante-homepage.vercel.app/",
   ],
 ];
+
 const steps = [
   [
     "Discover",
-    "Agree on the problem, constraints and measures of success.",
-    "discovery.md",
+    "Map workflows, constraints and measures of success.",
+    "Scope brief and architecture notes",
   ],
-  ["Design", "Walk through the user flows and test a prototype.", "flows.fig"],
-  ["Build", "Review working software in short, regular cycles.", "engine.ts"],
+  [
+    "Design",
+    "Test key flows, model the data and design accessible interfaces.",
+    "Interactive prototypes and data schema",
+  ],
+  [
+    "Build",
+    "Review working features across the interface, APIs and database in short cycles.",
+    "Production code",
+  ],
   [
     "Test",
-    "Check accessibility, reliability and performance under load.",
-    "suite.spec",
+    "Check functionality, accessibility, contrast and performance under load.",
+    "Automated checks and QA report",
   ],
-  ["Deploy", "Release, monitor and hand over the documentation.", "deploy.yml"],
+  [
+    "Deploy",
+    "Launch, monitor the release and train the team.",
+    "Live system and handover guide",
+  ],
 ];
+
+function DeliverySignals() {
+  return (
+    <div className="mt-20">
+      <h2>Structured systems, transparent signals.</h2>
+      <div className="roadmap">
+        {[
+          [4, "Connected service systems", "Led by software engineering"],
+          [steps.length, "Build pipeline stages", "Discover to deploy"],
+          [
+            new Set(ventures.map((v) => v.status)).size,
+            "Product lifecycle stages",
+            "Concept to live",
+          ],
+          [
+            courses.length,
+            "Academy training tracks",
+            "Excel, SQL, Power BI and analytics",
+          ],
+        ].map(([value, label, detail]) => (
+          <article key={label}>
+            <strong className="text-4xl font-display">
+              {String(value).padStart(2, "0")}
+            </strong>
+            <h3>{label}</h3>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <article>
+          <h3>Delivery velocity</h3>
+          <p className="text-sm">
+            Sample story points per sprint · Planned and completed
+          </p>
+          <svg
+            className="mt-5 w-full"
+            viewBox="0 0 360 145"
+            role="img"
+            aria-label="Planned points by sprint: 8, 14, 18, 23, 27. Completed: 6, 10, 14, 19, 24."
+          >
+            {[20, 55, 90, 120].map((y) => (
+              <path key={y} d={`M20 ${y}H340`} stroke="var(--color-border)" />
+            ))}
+            {[
+              [8, 14, 18, 23, 27],
+              [6, 10, 14, 19, 24],
+            ].map((values, i) => (
+              <polyline
+                key={i}
+                points={values
+                  .map((n, j) => `${20 + j * 80},${120 - n * 4}`)
+                  .join(" ")}
+                fill="none"
+                stroke={i ? "var(--color-accent)" : "#477cff"}
+                strokeWidth="2.5"
+                strokeDasharray={i ? undefined : "5 4"}
+              />
+            ))}
+            {[1, 2, 3, 4, 5].map((n) => (
+              <text
+                key={n}
+                x={20 + (n - 1) * 80}
+                y="139"
+                textAnchor="middle"
+                fontSize="10"
+                fill="currentColor"
+              >
+                Sprint {n}
+              </text>
+            ))}
+          </svg>
+          <small>┄ Planned　━ Completed</small>
+        </article>
+        <article>
+          <h3>Effort by discipline (sample)</h3>
+          {[
+            "Software engineering",
+            "UX/UI & product design",
+            "Data & analytics",
+            "Training & handover",
+          ].map((name, i) => {
+            const share = [46, 22, 18, 14][i];
+            return (
+              <div key={name} className="mt-4 text-sm">
+                <div className="flex justify-between">
+                  {name}
+                  <span>{share}%</span>
+                </div>
+                <div className="mt-2 h-1.5 rounded-full bg-border">
+                  <div
+                    className="h-full rounded-full bg-linear-to-r from-brand to-accent"
+                    style={{ width: share + "%" }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </article>
+      </div>
+    </div>
+  );
+}
 const concepts = [
   [
     "Workflow automation",
@@ -215,12 +334,13 @@ export default function Home() {
               together from the first conversation.
             </p>
             <div className="actions">
-              <a className="btn primary" href="#contact">
+              <Link className="btn primary" href="/contact">
                 Start a project
-              </a>
-              <a className="btn" href="/work">
+              </Link>
+
+              <Link className="btn" href="/work">
                 See selected work <ArrowDownRight />
-              </a>
+              </Link>
             </div>
             <div className="specialties micro">
               {[
@@ -264,35 +384,103 @@ export default function Home() {
           </a>
         ))}
       </div>
+      <ul
+        aria-label="Technologies we use"
+        className="wrap flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-border py-5 font-mono text-xs text-muted"
+      >
+        {[
+          "Next.js",
+          "Node.js",
+          "PostgreSQL",
+          "Python",
+          "SQL Server",
+          "Power BI",
+          "Microsoft Excel",
+          "Azure",
+          "Docker",
+        ].map((tool) => (
+          <li key={tool}>
+            <span aria-hidden="true" className="text-accent">
+              {"// "}
+            </span>
+            {tool}
+          </li>
+        ))}
+      </ul>
       <section id="services" className="tint">
         <div className="wrap">
           <div className="kicker micro">01 / Services</div>
           <h2>Four systems, wired into one engine.</h2>
           <p>
-            Select a service to explore how our team takes a product from the
-            first sketch to daily use.
+            Software engineering leads. Select a node to see what we deliver,
+            which tools we use and how to start an enquiry.{" "}
+            <Link className="text-accent" href="/services">
+              View all services →
+            </Link>
           </p>
           <Systems />
+        </div>
+      </section>
+      <section>
+        <div className="wrap">
+          <h2>Built with discipline at every layer.</h2>
+          <div className="grid3">
+            <article>
+              <h3>Performance after launch</h3>
+              <p>
+                Shared TypeScript contracts keep screens, API endpoints and data
+                tables in sync as the software changes.
+              </p>
+            </article>
+            <article>
+              <h3>Clear workflows across devices</h3>
+              <p>
+                Designers and engineers work together to make complex tasks
+                easier on desktop, tablet and phone.
+              </p>
+            </article>
+            <article>
+              <h3>Data teams can trust</h3>
+              <p>
+                We connect SQL models to Power BI reports and teach teams how to
+                check the numbers in hands-on workshops.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
       <section id="work">
         <div className="wrap">
           <div className="kicker micro">02 / Selected work</div>
           <h2>Built for everyday use.</h2>
+          <p>
+            Explore client work on desktop and mobile.{" "}
+            <Link className="text-accent" href="/work">
+              All projects →
+            </Link>
+          </p>
           <div className="showcases">
             {projects.map(([id, name, type, desc, url], index) => (
-              <a className={"project showcase-" + id} href={url} key={id}>
+              <div className={"project showcase-" + id} key={id}>
                 <div className="project-story">
                   <small className="micro">
                     0{index + 1} / {type}
                   </small>
                   <h3>{name}</h3>
                   <p>{desc}</p>
-                  <span className="visit">
+                  <a href={url} className="visit">
                     Visit project <ArrowUpRight />
-                  </span>
+                  </a>
+                  <Link
+                    className="visit ml-5"
+                    href={
+                      "/work/" + (id === "locked" ? "beautifully-locked" : id)
+                    }
+                  >
+                    Case study →
+                  </Link>
                 </div>
-                <div className="devices">
+                <a className="devices" href={url} aria-label={"Visit " + name}>
                   <div className="screen">
                     <div aria-hidden="true">● ● ●</div>
                     <Image
@@ -312,8 +500,8 @@ export default function Home() {
                       alt={name + " mobile homepage"}
                     />
                   </div>
-                </div>
-              </a>
+                </a>
+              </div>
             ))}
           </div>
         </div>
@@ -321,29 +509,12 @@ export default function Home() {
       <section id="products" className="tint">
         <div className="wrap">
           <div className="kicker micro">03 / Products</div>
-          <h2>From concept to release.</h2>
+          <h2>Delesoft-built software ventures.</h2>
           <p>
-            We’re exploring where our engineering work can become reusable
-            software. Here’s how an idea moves from concept to release.
+            We develop our own software alongside client projects. Explore each
+            product from concept to live release.
           </p>
-          <div className="roadmap">
-            {["Concept", "In development", "Pilot", "Live"].map((s, i) => (
-              <article key={s}>
-                <small className="micro">P–0{i + 1}</small>
-                <h3>{s}</h3>
-                <p>
-                  {
-                    [
-                      "Define the problem and who needs it solved.",
-                      "Build the smallest useful version.",
-                      "Try it with a small group and learn from use.",
-                      "Release, monitor and improve.",
-                    ][i]
-                  }
-                </p>
-              </article>
-            ))}
-          </div>
+          <ProductCarousel />
         </div>
       </section>
       <section id="about">
@@ -355,15 +526,16 @@ export default function Home() {
             see what’s happening from the first conversation to release.
           </p>
           <div className="steps">
-            {steps.map(([title, desc, file], i) => (
+            {steps.map(([title, desc, output], i) => (
               <article key={title}>
                 <small className="micro">0{i + 1}</small>
                 <h3>{title}</h3>
                 <p>{desc}</p>
-                <code>✓ {file} · ok</code>
+                <code>✓ {output}</code>
               </article>
             ))}
           </div>
+          <DeliverySignals />
         </div>
       </section>
       <section className="night">
@@ -384,10 +556,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <small>
-            Illustrative concepts only. Product details and availability are
-            unconfirmed.
-          </small>
         </div>
       </section>
       <section id="academy" className="tint">
@@ -397,7 +565,10 @@ export default function Home() {
             <small className="micro">Delesoft Academy</small>
             <h2>Build skills. Unlock possibilities.</h2>
             <p>
-              Practical learning in Excel, SQL, Power BI and data analytics.
+              Ask about team schedules and upcoming cohorts.{" "}
+              <Link className="text-accent" href="/academy">
+                Explore Academy →
+              </Link>
             </p>
           </div>
           <a
@@ -406,6 +577,18 @@ export default function Home() {
           >
             Enquire about training <ArrowUpRight />
           </a>
+        </div>
+        <div className="wrap roadmap">
+          {courses.map((c) => (
+            <article key={c.slug}>
+              <h3>
+                <Link href={"/academy/" + c.slug}>{c.title} ↗</Link>
+              </h3>
+              <p>
+                {c.level} · {c.format}
+              </p>
+            </article>
+          ))}
         </div>
       </section>
       <section id="contact" className="tint">
@@ -419,9 +602,15 @@ export default function Home() {
               steps.
             </p>
             <a className="contact-link" href={"mailto:" + email}>
-              {email} <ArrowUpRight />
+              Mail us <ArrowUpRight />
             </a>
             <small className="micro">Netherlands · Remote-first</small>
+            <Link
+              className="mt-5 inline-block text-sm text-accent"
+              href="/work/atlas"
+            >
+              Explore the Atlas Design System ↗
+            </Link>
           </div>
           <Enquiry email={email} />
         </div>

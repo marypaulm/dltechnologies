@@ -1,0 +1,240 @@
+.ventures {
+  margin-top: 26px;
+}
+.venture-tools,
+.venture-tools > div,
+.venture-meta,
+.venture-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ventures .btn,
+.venture-tools button {
+  border-radius: 10px;
+  min-height: 44px;
+  background: var(--color-background);
+  padding-inline: 16px;
+  gap: 10px;
+}
+.venture-tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+.venture-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(50% - 12px);
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 20px 0;
+  overscroll-behavior-x: contain;
+}
+.venture-track article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  scroll-snap-align: start;
+  background: var(--color-background);
+  border-radius: 16px;
+  box-shadow: 0 8px 18px #07194009;
+  padding: clamp(16px, 2vw, 24px);
+}
+.venture-main {
+  display: block;
+  flex: 1;
+}
+.venture-meta {
+  font: 500 11px/1.5 var(--font-mono);
+  color: var(--color-muted);
+}
+.venture-meta b {
+  border-radius: 6px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  color: var(--badge, var(--color-muted));
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+}
+[data-product="opsdesk"] {
+  --badge: var(--color-accent);
+}
+[data-product="learntrack"] {
+  --badge: #2357df;
+}
+[data-product="datapulse"] {
+  --badge: #994600;
+}
+.dark [data-product="learntrack"] {
+  --badge: #94baff;
+}
+.dark [data-product="datapulse"] {
+  --badge: #ffc282;
+}
+.venture-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.42;
+  margin: 20px 0 24px;
+}
+.venture-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #ced6e5;
+  background: #eef3fc;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px #081a3926;
+}
+.venture-frame > div {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12%;
+  display: flex;
+  align-items: center;
+  color: #7191bf;
+  padding-inline: 4%;
+  font: 10px var(--font-mono);
+}
+.venture-frame span {
+  margin: auto;
+  transform: translateX(-12%);
+  background: #0b1630;
+  color: white;
+  border-radius: 5px;
+  padding: 3px 10px;
+}
+.venture-frame img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 88%;
+  object-fit: cover;
+  object-position: top;
+  filter: brightness(0.82);
+  transform-origin: top;
+}
+.venture-frame i {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #081026db;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+}
+[data-product="learntrack"] .venture-frame {
+  width: 37%;
+  border: 9px solid #e4ebf7;
+  border-radius: 28px;
+}
+[data-product="learntrack"] .venture-frame img {
+  height: 100%;
+  object-position: center;
+}
+[data-product="learntrack"] .venture-frame > div {
+  display: none;
+}
+.venture-main h3 {
+  font-size: 22px;
+}
+.venture-main p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+.venture-foot {
+  border-top: 1px solid var(--color-border);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.venture-pages {
+  justify-content: center;
+  gap: 0;
+}
+.venture-pages button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.venture-pages button:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 8px;
+  background: var(--color-border);
+}
+.venture-pages button[aria-current="true"]:before {
+  width: 30px;
+  background: var(--color-brand);
+}
+.venture-tools button:hover,
+.ventures .btn:hover {
+  color: white;
+  background: var(--color-brand);
+}
+.venture-track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .venture-track {
+    grid-auto-columns: 100%;
+    gap: 16px;
+  }
+  .venture-meta {
+    font-size: 10px;
+  }
+  .venture-frame span {
+    font-size: 9px;
+  }
+  .venture-tools .btn {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .venture-track {
+    scroll-behavior: smooth;
+  }
+  .venture-frame img,
+  .venture-pages button:before {
+    transition:
+      transform 0.6s,
+      width 0.3s,
+      filter 0.4s;
+  }
+  .venture-main:is(:hover, :focus-visible) img {
+    transform: scale(1.035);
+    filter: brightness(1);
+  }
+}
+@media (max-width: 380px) {
+  .venture-tools,
+  .venture-tools > div {
+    gap: 4px;
+  }
+  .venture-tools .btn {
+    padding-inline: 8px;
+  }
+  .venture-tools .btn svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .venture-tools .venture-autoplay {
+    display: none;
+  }
+}

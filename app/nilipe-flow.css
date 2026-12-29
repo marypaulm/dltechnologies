@@ -1,0 +1,242 @@
+.payment-flow {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.payment-map {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.32;
+  background: radial-gradient(circle, #6496e626 1px, transparent 1px) center /
+    18px 18px;
+}
+.payment-map .wiring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #9bb4d6;
+  stroke-linecap: round;
+  z-index: -1;
+}
+.payment-map .wiring * {
+  vector-effect: non-scaling-stroke;
+}
+.payment-map .route {
+  stroke-dasharray: 4 6;
+  opacity: 0.65;
+}
+.payment-map button,
+.payment-hub {
+  position: absolute;
+  translate: -50% -50%;
+  background: var(--paper);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--lift);
+}
+.payment-map button {
+  width: 30%;
+  max-width: 155px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 15px;
+  text-align: left;
+  font-size: 16px;
+}
+.payment-map button svg {
+  width: 21px;
+  height: 21px;
+  color: var(--link);
+}
+.payment-map button span {
+  font: 12px var(--font-jetbrains-mono);
+  color: var(--color-muted);
+}
+.payment-map button strong {
+  grid-column: 1/-1;
+}
+.payment-map button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--link);
+  box-shadow: 0 6px 24px #174bff26;
+  color: var(--link);
+}
+.payment-map button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--paper), var(--link) 7%);
+}
+.payment-hub {
+  left: 50%;
+  top: 49%;
+  width: 24%;
+  max-width: 108px;
+  padding: 18px 0;
+  text-align: center;
+  font: 700 clamp(17px, 2vw, 24px) var(--font-space-grotesk);
+  letter-spacing: -0.04em;
+  color: white;
+  background: #0a50ff;
+  border: 0;
+  box-shadow: 0 8px 28px #1057ff40;
+}
+.payment-hub:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid #578bff;
+}
+.payment-panel button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 42px;
+  color: var(--link);
+}
+.payment-panel button:disabled {
+  color: var(--color-muted);
+  opacity: 0.5;
+  cursor: default;
+}
+.payment-panel button:not(:disabled):hover {
+  text-decoration: underline;
+}
+.inside .payment-panel h3 {
+  font-size: clamp(23px, 2vw, 30px);
+}
+.step-copy {
+  padding-top: 18px;
+  min-height: 190px;
+}
+.payment-example {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--soft);
+  margin-block: 16px;
+}
+.payment-example .row {
+  margin-top: 8px;
+  gap: 6px;
+}
+.payment-example span {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.payment-actions {
+  border-top: 1px solid var(--color-border);
+  padding-top: 10px;
+}
+@media (max-width: 900px) {
+  .payment-flow {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 590px;
+    margin-inline: auto;
+  }
+  .step-copy {
+    min-height: 152px;
+  }
+}
+@media (max-width: 550px) {
+  .payment-map {
+    aspect-ratio: 1.05;
+  }
+  .payment-map button {
+    padding: 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .payment-map button svg {
+    width: 17px;
+    height: 17px;
+  }
+  .payment-hub {
+    padding-block: 12px;
+  }
+  .step-copy {
+    min-height: 188px;
+  }
+}
+.ambient-toggle {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  margin: 4px auto 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.ambient-toggle:hover {
+  color: var(--link);
+}
+.payment-spark,
+.payment-trail {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-toggle {
+    display: flex;
+  }
+  .payment-hub:after {
+    animation: broadcast 2.6s ease-out infinite;
+  }
+  .payment-map .route {
+    animation: orbit-flow 16s linear infinite;
+  }
+  .payment-map .payment-trail {
+    display: block;
+    vector-effect: none;
+    stroke: var(--link);
+    stroke-width: 0.52;
+    stroke-dasharray: 5 95;
+    animation: transmit 6s linear infinite;
+  }
+  .payment-spark {
+    display: block;
+    transform-box: view-box;
+    stroke: none;
+    fill: var(--link);
+    animation: payment-transfer 3s linear infinite;
+  }
+  .connected .payment-spark {
+    fill: #20caff;
+    stroke: #0a50ff;
+    stroke-width: 1;
+    filter: drop-shadow(0 0 1px #29cfff);
+    animation-duration: 1.45s;
+  }
+  .payment-map button svg {
+    animation: node-beat 4s ease-in-out infinite;
+  }
+  .payment-map button[aria-pressed="true"] {
+    animation: selected-payment 2.9s ease-in-out infinite;
+  }
+  .payment-map button:hover {
+    transform: translateY(-3px);
+  }
+  .step-copy {
+    animation: service-in 0.38s ease-out;
+  }
+  .payment-flow[data-still="true"] .payment-map *,
+  .payment-flow[data-still="true"] .payment-hub:after {
+    animation-play-state: paused;
+  }
+}
+@keyframes payment-transfer {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes selected-payment {
+  50% {
+    box-shadow:
+      0 0 0 5px #3474ff13,
+      0 8px 30px #3474ff38;
+  }
+}
